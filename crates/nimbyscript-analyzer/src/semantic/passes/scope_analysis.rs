@@ -59,8 +59,7 @@ fn track_usage(node: Node, ctx: &mut SemanticContext) {
 
             let func_name = node
                 .child_by_field("name")
-                .map(|n| n.text(ctx.source).to_string())
-                .unwrap_or_default();
+                .map_or_default(|n| n.text(ctx.source).to_string());
 
             let body_span = node.child_by_kind(kind::BLOCK).map_or_else(
                 || Span::new(node.start_byte(), node.end_byte()),
@@ -279,8 +278,7 @@ fn check_shadowing(node: Node, ctx: &mut SemanticContext, diagnostics: &mut Vec<
 
         let func_name = node
             .child_by_field("name")
-            .map(|n| n.text(ctx.source).to_string())
-            .unwrap_or_default();
+            .map_or_default(|n| n.text(ctx.source).to_string());
 
         let body_span = node.child_by_kind(kind::BLOCK).map_or_else(
             || Span::new(node.start_byte(), node.end_byte()),
