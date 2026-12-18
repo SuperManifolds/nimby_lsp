@@ -459,8 +459,8 @@ impl<'a> FormattingEngine<'a> {
                     let value = child.child_by_field("value");
 
                     let name_str = name.map_or("", |n| n.text(self.content));
-                    let value_str = value
-                        .map_or_default(|v| self.format_meta_value(v, indent_level));
+                    let value_str =
+                        value.map_or_default(|v| self.format_meta_value(v, indent_level));
 
                     entries.push(format!("{name_str}: {value_str}"));
                 }
@@ -780,8 +780,7 @@ impl<'a> FormattingEngine<'a> {
         let consequence = node.child_by_field("consequence");
         let else_clause = node.child_by_kind(kind::ELSE_CLAUSE);
 
-        let cond_str = condition
-            .map_or_default(|c| self.format_expression(c));
+        let cond_str = condition.map_or_default(|c| self.format_expression(c));
 
         let mut result = format!("{indent}if {cond_str} {{\n");
 
@@ -1042,8 +1041,7 @@ impl<'a> FormattingEngine<'a> {
         }
 
         let op_str = op.map_or("", |o| o.text(self.content));
-        let operand_str = operand
-            .map_or_default(|o| self.format_expression(o));
+        let operand_str = operand.map_or_default(|o| self.format_expression(o));
 
         format!("{op_str}{operand_str}")
     }
@@ -1051,8 +1049,7 @@ impl<'a> FormattingEngine<'a> {
     /// Format call expression.
     fn format_call_expression(&self, node: Node) -> String {
         let callee = node.child_by_field("function");
-        let callee_str = callee
-            .map_or_default(|c| self.format_expression(c));
+        let callee_str = callee.map_or_default(|c| self.format_expression(c));
 
         // Type arguments
         let type_args_str = node
@@ -1087,8 +1084,7 @@ impl<'a> FormattingEngine<'a> {
         let object = node.child_by_field("object");
         let field = node.child_by_field("field");
 
-        let obj_str = object
-            .map_or_default(|o| self.format_expression(o));
+        let obj_str = object.map_or_default(|o| self.format_expression(o));
         let field_str = field.map_or("", |f| f.text(self.content));
 
         format!("{obj_str}.{field_str}")
