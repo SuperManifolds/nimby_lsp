@@ -75,10 +75,7 @@ impl SymbolTable {
 
     /// Get local symbols for a scope
     pub fn get_locals(&self, scope: &str) -> Vec<Symbol> {
-        self.locals
-            .get(scope)
-            .map(|r| r.clone())
-            .unwrap_or_default()
+        self.locals.get(scope).map_or_default(|r| r.clone())
     }
 
     /// Find symbol at position

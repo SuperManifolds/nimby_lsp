@@ -57,8 +57,7 @@ fn resolve_function(node: Node, ctx: &mut SemanticContext, diagnostics: &mut Vec
 
     let func_name = node
         .child_by_field("name")
-        .map(|n| n.text(ctx.source).to_string())
-        .unwrap_or_default();
+        .map_or_default(|n| n.text(ctx.source).to_string());
 
     // Enter function scope
     let body_span = node.child_by_kind(kind::BLOCK).map_or_else(

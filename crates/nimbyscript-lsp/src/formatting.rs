@@ -383,7 +383,7 @@ impl<'a> FormattingEngine<'a> {
         let meta = node.child_by_kind(kind::META_BLOCK);
 
         let name_str = name.map_or("", |n| n.text(self.content));
-        let type_str = ty.map(|t| self.format_type(t)).unwrap_or_default();
+        let type_str = ty.map_or_default(|t| self.format_type(t));
 
         let mut result = format!("{indent}{name_str}: {type_str}");
 
@@ -459,9 +459,8 @@ impl<'a> FormattingEngine<'a> {
                     let value = child.child_by_field("value");
 
                     let name_str = name.map_or("", |n| n.text(self.content));
-                    let value_str = value
-                        .map(|v| self.format_meta_value(v, indent_level))
-                        .unwrap_or_default();
+                    let value_str =
+                        value.map_or_default(|v| self.format_meta_value(v, indent_level));
 
                     entries.push(format!("{name_str}: {value_str}"));
                 }
@@ -622,7 +621,7 @@ impl<'a> FormattingEngine<'a> {
         let ty = node.child_by_kind(kind::TYPE);
 
         let name_str = name.map_or("", |n| n.text(self.content));
-        let type_str = ty.map(|t| self.format_type(t)).unwrap_or_default();
+        let type_str = ty.map_or_default(|t| self.format_type(t));
 
         format!("{name_str}: {type_str}")
     }
@@ -768,7 +767,7 @@ impl<'a> FormattingEngine<'a> {
         let right = node.child_by_field("right");
 
         let left_str = left.map_or("", |t| t.text(self.content));
-        let right_str = right.map(|v| self.format_expression(v)).unwrap_or_default();
+        let right_str = right.map_or_default(|v| self.format_expression(v));
 
         format!("{indent}{left_str} = {right_str};")
     }
@@ -781,9 +780,7 @@ impl<'a> FormattingEngine<'a> {
         let consequence = node.child_by_field("consequence");
         let else_clause = node.child_by_kind(kind::ELSE_CLAUSE);
 
-        let cond_str = condition
-            .map(|c| self.format_expression(c))
-            .unwrap_or_default();
+        let cond_str = condition.map_or_default(|c| self.format_expression(c));
 
         let mut result = format!("{indent}if {cond_str} {{\n");
 
@@ -879,7 +876,7 @@ impl<'a> FormattingEngine<'a> {
         let body = node.child_by_field("body");
 
         let var_str = var.map_or("", |v| v.text(self.content));
-        let iter_str = iter.map(|i| self.format_expression(i)).unwrap_or_default();
+        let iter_str = iter.map_or_default(|i| self.format_expression(i));
 
         let mut result = format!("{indent}for {var_str} in {iter_str} {{\n");
 
@@ -958,8 +955,8 @@ impl<'a> FormattingEngine<'a> {
         let value = node.child_by_field("value");
 
         let name_str = name.map_or("", |n| n.text(self.content));
-        let type_str = ty.map(|t| self.format_type(t)).unwrap_or_default();
-        let value_str = value.map(|v| self.format_expression(v)).unwrap_or_default();
+        let type_str = ty.map_or_default(|t| self.format_type(t));
+        let value_str = value.map_or_default(|v| self.format_expression(v));
 
         format!("{indent}const {name_str}: {type_str} = {value_str};\n")
     }
@@ -1019,9 +1016,9 @@ impl<'a> FormattingEngine<'a> {
             }
         }
 
-        let left_str = left.map(|l| self.format_expression(l)).unwrap_or_default();
+        let left_str = left.map_or_default(|l| self.format_expression(l));
         let op_str = op.map_or("", |o| o.text(self.content));
-        let right_str = right.map(|r| self.format_expression(r)).unwrap_or_default();
+        let right_str = right.map_or_default(|r| self.format_expression(r));
 
         format!("{left_str} {op_str} {right_str}")
     }
@@ -1044,9 +1041,7 @@ impl<'a> FormattingEngine<'a> {
         }
 
         let op_str = op.map_or("", |o| o.text(self.content));
-        let operand_str = operand
-            .map(|o| self.format_expression(o))
-            .unwrap_or_default();
+        let operand_str = operand.map_or_default(|o| self.format_expression(o));
 
         format!("{op_str}{operand_str}")
     }
@@ -1054,21 +1049,17 @@ impl<'a> FormattingEngine<'a> {
     /// Format call expression.
     fn format_call_expression(&self, node: Node) -> String {
         let callee = node.child_by_field("function");
-        let callee_str = callee
-            .map(|c| self.format_expression(c))
-            .unwrap_or_default();
+        let callee_str = callee.map_or_default(|c| self.format_expression(c));
 
         // Type arguments
         let type_args_str = node
             .child_by_kind(kind::GENERIC_ARGUMENTS)
-            .map(|ta| self.format_generic_args(ta))
-            .unwrap_or_default();
+            .map_or_default(|ta| self.format_generic_args(ta));
 
         // Arguments are in an 'arguments' child node
         let args = node
             .child_by_kind("arguments")
-            .map(|args_node| self.collect_call_args(args_node))
-            .unwrap_or_default();
+            .map_or_default(|args_node| self.collect_call_args(args_node));
 
         format!("{callee_str}{type_args_str}({})", args.join(", "))
     }
@@ -1093,9 +1084,7 @@ impl<'a> FormattingEngine<'a> {
         let object = node.child_by_field("object");
         let field = node.child_by_field("field");
 
-        let obj_str = object
-            .map(|o| self.format_expression(o))
-            .unwrap_or_default();
+        let obj_str = object.map_or_default(|o| self.format_expression(o));
         let field_str = field.map_or("", |f| f.text(self.content));
 
         format!("{obj_str}.{field_str}")

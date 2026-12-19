@@ -226,8 +226,7 @@ impl<'a> HoverEngine<'a> {
         // Collect parameters
         let params = func_node
             .child_by_kind(kind::PARAMETERS)
-            .map(|pn| extract_params_strings(pn, self.content))
-            .unwrap_or_default();
+            .map_or_default(|pn| extract_params_strings(pn, self.content));
 
         let return_type = func_node
             .child_by_field("return_type")
@@ -433,8 +432,7 @@ impl<'a> HoverEngine<'a> {
             let fields = self
                 .struct_fields
                 .get(base_type_name)
-                .map(|f| f.iter().map(|(k, v)| (k.clone(), v.type_name())).collect())
-                .unwrap_or_default();
+                .map_or_default(|f| f.iter().map(|(k, v)| (k.clone(), v.type_name())).collect());
             return Some(HoverContext::UserStruct {
                 name: base_type_name.to_string(),
                 extends,
@@ -531,8 +529,7 @@ impl<'a> HoverEngine<'a> {
             let fields = self
                 .struct_fields
                 .get(name)
-                .map(|f| f.iter().map(|(k, v)| (k.clone(), v.type_name())).collect())
-                .unwrap_or_default();
+                .map_or_default(|f| f.iter().map(|(k, v)| (k.clone(), v.type_name())).collect());
             return Some(HoverContext::UserStruct {
                 name: name.to_string(),
                 extends,
