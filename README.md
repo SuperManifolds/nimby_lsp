@@ -1,3 +1,7 @@
+> **nimby_lsp has moved to Tangled:** https://tangled.org/alex.sorlie.io/nimby_lsp
+> New releases: https://updates.sorlie.io/nimby-lsp/latest.json (the VS Code extension and Neovim plugin download from there from 0.7.3 on).
+> Neovim users: point your plugin manager at `https://tangled.org/alex.sorlie.io/nimby_lsp`. This GitHub repository is archived and no longer updated.
+
 # NimbyScript LSP
 
 <img src="./nimby_script.png" alt="NimbyScript Logo" width="128" />
